@@ -1,0 +1,38 @@
+grammar MiniChuno
+
+// MiniChuno: chess where each turn starts with a card.
+// Four things vary from one game to another:
+//   1. which cards are in the deck, and how many
+//   2. what each card does
+//   3. how the game is won
+//   4. what a check does to a series of moves
+
+entry Game:
+    'game' name=ID
+    deck=Deck
+    cards+=Card+
+    'win' 'by' win=('checkmate' | 'capture')
+    ('check' check=('ends' | 'continues') 'series')?;
+
+Deck:
+    'deck' '{' entries+=DeckEntry+ '}';
+
+DeckEntry:
+    count=INT 'x' card=[Card:ID];
+
+Card:
+    'card' name=ID ':' effect=Effect;
+
+Effect: Move | Pass | Swap | Drop;
+
+Move: 'move' count=INT;        // play `count` chess moves in a row
+Pass: {infer Pass} 'pass';     // lose the turn
+Swap: {infer Swap} 'swap';     // the two players swap colours
+Drop: {infer Drop} 'drop';     // put two captured pieces back on the board
+
+hidden terminal WS: /\s+/;
+terminal ID: /[_a-zA-Z][\w_]*/;
+terminal INT returns number: /[0-9]+/;
+
+hidden terminal ML_COMMENT: /\/\*[\s\S]*?\*\//;
+hidden terminal SL_COMMENT: /\/\/[^\n\r]*/;

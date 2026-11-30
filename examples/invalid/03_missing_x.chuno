@@ -1,0 +1,7 @@
+// Rejected: '8 One' instead of '8 x One'.
+game Bad
+deck {
+    8 One
+}
+card One : move 1
+win by checkmate

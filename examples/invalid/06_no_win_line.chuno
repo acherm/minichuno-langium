@@ -1,0 +1,7 @@
+// Rejected: a program must say how the game is won.
+game Bad
+deck {
+    8 x One
+}
+card One : move 1
+check ends series

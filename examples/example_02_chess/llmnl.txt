@@ -1,0 +1,10 @@
+ClassicalChess
+
+Two players play chess on a standard board, with all the classical moves.
+The deck has 1 cards, shuffled: 1 One.
+On your turn you draw one card and apply it:
+- One: you play 1 move.
+
+You win by checkmate. Stalemate is a draw. A king is never captured.
+A move that gives check ends your series of moves at once.
+The game is a draw after 300 turns.

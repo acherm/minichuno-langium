@@ -1,0 +1,9 @@
+// Rejected: the deck names a card that is declared nowhere.
+// Not a syntax error: the cross-reference [Card:ID] cannot be resolved. Langium checks it for us.
+game Bad
+deck {
+    8 x One
+    8 x Joker
+}
+card One : move 1
+win by checkmate

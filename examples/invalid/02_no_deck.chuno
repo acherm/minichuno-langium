@@ -1,0 +1,4 @@
+// Rejected: no deck. The rule Game requires deck=Deck.
+game Bad
+card One : move 1
+win by checkmate

@@ -1,0 +1,10 @@
+// The grammar accepts this program. A validator should answer:
+// error: A deck entry needs at least one card.
+game Bad
+deck {
+    8 x One
+    0 x Two
+}
+card One : move 1
+card Two : move 2
+win by checkmate

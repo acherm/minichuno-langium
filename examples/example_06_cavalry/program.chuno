@@ -1,0 +1,22 @@
+// Category: invented variant.
+// What changes: half of the deck brings captured pieces back, and kings can be captured.
+// Two cards have the same effect under two names.
+// Why it is interesting: losing material is never final. How long do games last?
+
+game CavalryChess
+
+deck {
+    8 x March
+    4 x Charge
+    4 x Gallop
+    12 x Cavalry
+    4 x Retreat
+}
+
+card March   : move 1
+card Charge  : move 2
+card Gallop  : move 2
+card Cavalry : drop
+card Retreat : swap
+
+win by capture

@@ -1,0 +1,9 @@
+// Rejected: 'pass' is a word of the language, so it cannot be the name of a card.
+game Bad
+deck {
+    8 x One
+    8 x pass
+}
+card One : move 1
+card pass : pass
+win by checkmate

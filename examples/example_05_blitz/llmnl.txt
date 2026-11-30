@@ -1,0 +1,12 @@
+BlitzChess
+
+Two players play chess on a standard board, with all the classical moves.
+The deck has 24 cards, shuffled: 12 Step, 6 Blitz, 6 Nap.
+On your turn you draw one card and apply it:
+- Step: you play 1 move.
+- Blitz: you play 2 moves in a row.
+- Nap: you lose the turn.
+
+You win by checkmate. Stalemate is a draw. A king is never captured.
+A move that gives check does not interrupt your series of moves.
+The game is a draw after 300 turns.

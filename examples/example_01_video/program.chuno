@@ -1,0 +1,20 @@
+// Category: existing variant, not in Ludii.
+// Source: the "Chess Uno!" video, https://x.com/davidllada/status/2124544887743828170
+
+game VideoChessUno
+
+deck {
+    8 x One     8 x Two      8 x Three    8 x Four
+    8 x Skip    8 x Reverse  8 x DrawTwo
+}
+
+card One     : move 1
+card Two     : move 2
+card Three   : move 3
+card Four    : move 4
+card Skip    : pass
+card Reverse : swap
+card DrawTwo : drop
+
+win by checkmate
+check ends series

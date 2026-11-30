@@ -1,0 +1,10 @@
+// The grammar accepts this program. A validator should answer:
+// warning: With 4 moves in a row, the first card can win the game.
+game Bad
+deck {
+    8 x One
+    8 x Four
+}
+card One : move 1
+card Four : move 4
+win by checkmate

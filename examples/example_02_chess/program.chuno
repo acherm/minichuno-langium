@@ -1,0 +1,13 @@
+// Category: Ludii game.
+// Ludii: "Chess" (board/war/replacement/checkmate/chess/Chess.lud), no option.
+// Classical chess is the Chess-Uno whose deck holds a single card.
+
+game ClassicalChess
+
+deck {
+    1 x One
+}
+
+card One : move 1
+
+win by checkmate

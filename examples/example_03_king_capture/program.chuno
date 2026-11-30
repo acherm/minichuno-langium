@@ -1,0 +1,20 @@
+// Category: existing variant, not in Ludii.
+// Source: a grandmaster's objection to the video: "with 4 moves, Black just takes the king".
+// No check, no checkmate: the `check` line is not written.
+
+game KingCaptureChessUno
+
+deck {
+    8 x One     8 x Two      8 x Three    8 x Four
+    8 x Skip    8 x Reverse  8 x DrawTwo
+}
+
+card One     : move 1
+card Two     : move 2
+card Three   : move 3
+card Four    : move 4
+card Skip    : pass
+card Reverse : swap
+card DrawTwo : drop
+
+win by capture

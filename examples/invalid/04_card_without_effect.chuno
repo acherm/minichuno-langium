@@ -1,0 +1,9 @@
+// Rejected: a card needs an effect. A card that does nothing is written 'pass'.
+game Bad
+deck {
+    8 x One
+    8 x Skip
+}
+card One : move 1
+card Skip
+win by checkmate

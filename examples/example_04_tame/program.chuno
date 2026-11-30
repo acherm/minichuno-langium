@@ -1,0 +1,23 @@
+// Category: existing variant, not in Ludii.
+// Source: the "tame" deck of the chessUno engine: nothing above 3, mostly 1s.
+
+game TameChessUno
+
+deck {
+    16 x One
+    8 x Two
+    4 x Three
+    4 x Skip
+    4 x Reverse
+    8 x DrawTwo
+}
+
+card One     : move 1
+card Two     : move 2
+card Three   : move 3
+card Skip    : pass
+card Reverse : swap
+card DrawTwo : drop
+
+win by checkmate
+check ends series

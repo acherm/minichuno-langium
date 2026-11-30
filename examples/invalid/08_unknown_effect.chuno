@@ -1,0 +1,7 @@
+// Rejected: 'teleport' is not an effect. The language has four: move, pass, swap, drop.
+game Bad
+deck {
+    8 x One
+}
+card One : teleport
+win by checkmate

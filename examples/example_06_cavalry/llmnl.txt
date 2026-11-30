@@ -1,0 +1,13 @@
+CavalryChess
+
+Two players play chess on a standard board, with all the classical moves.
+The deck has 32 cards, shuffled: 8 March, 4 Charge, 4 Gallop, 12 Cavalry, 4 Retreat.
+On your turn you draw one card and apply it:
+- March: you play 1 move.
+- Charge: you play 2 moves in a row.
+- Gallop: you play 2 moves in a row.
+- Cavalry: you put back up to 2 captured pieces.
+- Retreat: you swap colours with the opponent.
+
+You win at once by capturing the enemy king.
+The game is a draw after 300 turns.

@@ -1,0 +1,7 @@
+// Rejected: the order is fixed: deck, cards, win, check.
+game Bad
+card One : move 1
+deck {
+    8 x One
+}
+win by checkmate

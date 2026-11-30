@@ -1,0 +1,14 @@
+{
+    "name": "minichuno-langium",
+    "description": "MiniChuno: a first Langium grammar for Chess-Uno variants, with its examples and its tutorial",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "check": "node tools/check.mjs",
+        "coverage": "node tools/check.mjs --coverage"
+    },
+    "dependencies": {
+        "langium": "~4.4.0"
+    }
+}

@@ -1,0 +1,19 @@
+// Category: invented variant.
+// What changes: no piece ever comes back and nobody swaps colours. Three cards only, and
+// a check does not stop a series: with a Blitz you may check, then move again.
+// Why it is interesting: a pure tempo game. Is Blitz, at 1 card in 4, already too strong?
+
+game BlitzChess
+
+deck {
+    12 x Step
+    6 x Blitz
+    6 x Nap
+}
+
+card Step  : move 1
+card Blitz : move 2
+card Nap   : pass
+
+win by checkmate
+check continues series

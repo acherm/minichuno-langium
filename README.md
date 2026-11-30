@@ -67,38 +67,37 @@ Tous les choix ne vont pas ensemble. Trois exemples, vérifiés à trois endroit
 | une carte fait jouer au moins un coup | `card Zero : move 0` | personne encore, il faudra un validateur : [`flagged/move_zero`](examples/flagged/move_zero.chuno) |
 | l'effet d'un échec n'a de sens que si l'on gagne par mat | `win by capture` avec `check ends series` | personne : la ligne est acceptée et sans effet |
 
-### Quand un choix est fixé
+### Deux mécanismes
 
-**À l'écriture du programme.** Le programme écrit le choix : il est **fixé**. C'est le cas général.
+**1. Écrire sa variante.** Le langage offre les constructions pour la composer : un paquet, des
+cartes et leurs effets, une façon de gagner. Chaque choix est écrit dans le programme.
 
 ```
 deck {
-    8 x Four          // huit cartes Four, une fois pour toutes
+    8 x One    8 x Two    8 x Three
+    8 x Four              // huit cartes Four
 }
-win by capture        // on gagne en prenant le roi, une fois pour toutes
+win by capture            // on gagne en prenant le roi
 ```
 
-**Au lancement d'une partie.** Le programme laisse le choix **ouvert**, avec un **paramètre** : un
-nom, les valeurs permises et une **valeur par défaut** (preset).
+Pour une autre variante, on écrit un autre programme.
+
+**2. Laisser un choix ouvert.** Le programme déclare un **paramètre** : un nom, les valeurs
+permises et une **valeur par défaut** (preset). Il l'utilise à la place d'un nombre.
 
 ```
-param fours : 0..8 = 8      // entre 0 et 8 cartes Four ; 8 si personne ne choisit
+param fours : 0..8 = 8      // entre 0 et 8 cartes Four ; 8 par défaut
 
 deck {
     8 x One    8 x Two    8 x Three
-    fours x Four            // la quantité sera connue au lancement
+    fours x Four
 }
 ```
 
-Seuls les nombres peuvent rester ouverts (une quantité dans le paquet, le `n` de `move n`). Ce dépôt
-ne lance aucune partie : il décrit le choix, il ne l'exécute pas.
-
-**En cours de partie.** Ce n'est plus un choix de variante, c'est une **règle du jeu**, et elle ne
-s'écrit pas comme un paramètre. Dans Chess-Uno, le nombre de coups d'un tour change à chaque tour :
-c'est la carte tirée qui le fixe. Qui joue les Blancs peut changer aussi : c'est l'effet `swap`.
-
-Un choix fixé tard change les règles autant qu'un autre. Avec `fours = 0`, aucune première carte ne
-gagne de force ; avec `fours = 8`, huit cartes sur 62 le font. C'est le même programme.
+Le choix peut alors être refait sans réécrire la variante : en modifiant la valeur par défaut dans
+le programme (`= 8` devient `= 0`), ou au lancement d'une partie. Seuls les nombres peuvent rester
+ouverts : une quantité dans le paquet, le `n` de `move n`. Ce dépôt ne lance aucune partie : il
+décrit le choix, il ne l'exécute pas.
 
 ### La valeur par défaut (preset)
 

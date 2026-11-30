@@ -26,6 +26,21 @@ Quatre choses varient d'un jeu à l'autre : le paquet, l'effet de chaque carte (
 `swap`, `drop`), la façon de gagner (`checkmate` ou `capture`), l'effet d'un échec dans une série
 (`ends` ou `continues`).
 
+## Organisation du repo
+
+| Sujet | Fichier | À regarder |
+|---|---|---|
+| **Grammaire** | [`lang/minichuno.langium`](lang/minichuno.langium) (13 règles) | `Game` : la règle d'entrée, et les quatre points de variation dans l'ordre ; `DeckEntry` : une référence croisée `[Card:ID]` ; `Effect` : une alternative ; `Pass` : une action `{infer Pass}` ; `Value` : un nombre écrit (`Constant`) ou laissé ouvert (`ParamRef`) |
+| **Exemples** | [`examples/`](examples/) | 8 programmes, un dossier chacun (`program.chuno`, `llmnl.txt`, `ludii.md`, `properties.md`), classés par catégorie dans [`examples/README.md`](examples/README.md). Les sept premiers décrivent un jeu chacun ; le huitième a deux paramètres et en décrit 27 |
+| **Couverture** de la grammaire | [`docs/COVERAGE.md`](docs/COVERAGE.md) | règle → programmes, tableau tenu à la main |
+| Programmes à rejeter | [`examples/invalid/`](examples/invalid/) | 11 programmes, chacun dit en commentaire pourquoi il est rejeté |
+| **Tutoriel** | [`docs/SYNTAX.md`](docs/SYNTAX.md) | le langage en une page |
+| **Questions ouvertes** | [`docs/OPEN-QUESTIONS.md`](docs/OPEN-QUESTIONS.md) | ce que la grammaire a révélé : ce qui est écrit dans le programme et ce qui est seulement nommé, ce qui ne s'écrit pas, ce qui manque |
+
+Et aussi [`examples/flagged/`](examples/flagged/) : sept programmes
+que la grammaire **accepte** alors qu'ils ne décrivent pas un jeu (`move 0`, deux cartes de même
+nom, une valeur par défaut hors de son intervalle…). Une grammaire ne peut pas tout dire.
+
 ## Variabilité
 
 ### Ce qui varie
@@ -54,8 +69,6 @@ Tous les choix ne vont pas ensemble. Trois exemples, vérifiés à trois endroit
 
 ### Quand un choix est fixé
 
-C'est la question qui distingue les mots « fixé », « ouvert », « paramètre » et « règle ».
-
 **À l'écriture du programme.** Le programme écrit le choix : il est **fixé**. C'est le cas général.
 
 ```
@@ -66,7 +79,7 @@ win by capture        // on gagne en prenant le roi, une fois pour toutes
 ```
 
 **Au lancement d'une partie.** Le programme laisse le choix **ouvert**, avec un **paramètre** : un
-nom, les valeurs permises et une **valeur par défaut**.
+nom, les valeurs permises et une **valeur par défaut** (preset).
 
 ```
 param fours : 0..8 = 8      // entre 0 et 8 cartes Four ; 8 si personne ne choisit
@@ -87,66 +100,17 @@ c'est la carte tirée qui le fixe. Qui joue les Blancs peut changer aussi : c'es
 Un choix fixé tard change les règles autant qu'un autre. Avec `fours = 0`, aucune première carte ne
 gagne de force ; avec `fours = 8`, huit cartes sur 62 le font. C'est le même programme.
 
-### Les configurations nommées (presets)
+### La valeur par défaut (preset)
 
-Un **preset** est un nom donné à une variante : on dit « Tame » au lieu d'énumérer ses choix.
+Le **preset** d'un paramètre est sa valeur par défaut : celle qu'il prend si personne ne choisit.
 
-Dans MiniChuno, c'est la ligne `game Nom` qui donne ce nom. Un programme sans paramètre est donc un
-preset, et les sept premiers exemples sont les presets de la famille :
+```
+param fours : 0..8 = 8      // preset : 8
+param speed : 1..3 = 2      // preset : 2
+```
 
-| Preset | Paquet | Victoire | Ludii |
-|---|---|---|---|
-| [`VideoChessUno`](examples/example_01_video/program.chuno) | 56 cartes, sept sortes | mat | non |
-| [`ClassicalChess`](examples/example_02_chess/program.chuno) | une carte `move 1` | mat | oui : Chess |
-| [`KingCaptureChessUno`](examples/example_03_king_capture/program.chuno) | celui de la vidéo | prise du roi | non |
-| [`TameChessUno`](examples/example_04_tame/program.chuno) | 44 cartes, rien au-dessus de trois coups | mat | non |
-| [`BlitzChess`](examples/example_05_blitz/program.chuno) | 24 cartes, trois sortes | mat, un échec n'arrête pas une série | non |
-| [`CavalryChess`](examples/example_06_cavalry/program.chuno) | 32 cartes, deux cartes de même effet | prise du roi | non |
-| [`KingCaptureChess`](examples/example_07_king_capture_chess/program.chuno) | une carte `move 1` | prise du roi | non |
-
-Six de ces variantes ne sont pas dans Ludii, qui n'a pas de paquet de cartes sur un échiquier.
-
-Un programme à paramètres, lui, décrit plusieurs variantes et n'en nomme qu'une : celle des valeurs
-par défaut. [`OpenChessUno`](examples/example_08_open/program.chuno) avec `fours = 0` est un jeu
-parfaitement défini, mais il n'a pas de nom. Le langage ne permet pas de lui en donner un.
-
-### Combien de configurations
-
-- **Dans la famille : une infinité.** Rien ne borne le nombre de cartes du paquet, ni le `n` de `move n`.
-- **Dans un programme sans paramètre : une.**
-- **Dans un programme à paramètres : le produit des tailles des intervalles.** `OpenChessUno` a
-  `fours : 0..8` (9 valeurs) et `speed : 1..3` (3 valeurs), soit 9 × 3 = 27 jeux.
-
-Lesquelles sont assez petites pour être résolues, c'est-à-dire pour savoir qui gagne si les deux
-joueurs jouent parfaitement ? **Aucune.** Toute variante contient les échecs sur un échiquier
-complet, et la plus simple, `ClassicalChess`, est le jeu d'échecs lui-même. C'est une conséquence
-du choix des points de variation : le plateau n'en fait pas partie. Pour avoir de petites variantes,
-il faudrait qu'un programme puisse écrire un échiquier plus petit.
-
-### Trois scénarios d'usage
-
-1. **Régler une partie.** Deux joueurs trouvent que la carte Four décide trop souvent de la partie.
-   Ils lancent `OpenChessUno` avec `fours = 2` : le fichier n'est pas modifié.
-2. **Inventer une variante.** Quelqu'un veut un jeu rapide, sans pièces qui reviennent. Il écrit
-   la dizaine de lignes de `BlitzChess` : trois cartes, de nouveaux noms, `check continues series`.
-3. **Comparer deux variantes.** Prendre le roi rend-il les parties plus courtes ? `VideoChessUno`
-   et `KingCaptureChessUno` ne diffèrent que par la dernière ligne : la différence observée ne peut
-   venir que de là.
-
-## Où lire quoi
-
-| Sujet | Fichier | À regarder |
-|---|---|---|
-| **Grammaire** | [`lang/minichuno.langium`](lang/minichuno.langium) (13 règles) | `Game` : la règle d'entrée, et les quatre points de variation dans l'ordre ; `DeckEntry` : une référence croisée `[Card:ID]` ; `Effect` : une alternative ; `Pass` : une action `{infer Pass}` ; `Value` : un nombre écrit (`Constant`) ou laissé ouvert (`ParamRef`) |
-| **Exemples** | [`examples/`](examples/) | 8 programmes, un dossier chacun (`program.chuno`, `llmnl.txt`, `ludii.md`, `properties.md`), classés par catégorie dans [`examples/README.md`](examples/README.md). Les sept premiers décrivent un jeu chacun ; le huitième a deux paramètres et en décrit 27 |
-| **Couverture** de la grammaire | [`docs/COVERAGE.md`](docs/COVERAGE.md) | règle → programmes, tableau tenu à la main |
-| Programmes à rejeter | [`examples/invalid/`](examples/invalid/) | 11 programmes, chacun dit en commentaire pourquoi il est rejeté |
-| **Tutoriel** | [`docs/SYNTAX.md`](docs/SYNTAX.md) | le langage en une page |
-| **Questions ouvertes** | [`docs/OPEN-QUESTIONS.md`](docs/OPEN-QUESTIONS.md) | ce que la grammaire a révélé : ce qui est écrit dans le programme et ce qui est seulement nommé, ce qui ne s'écrit pas, ce qui manque |
-
-Et aussi [`examples/flagged/`](examples/flagged/) : sept programmes
-que la grammaire **accepte** alors qu'ils ne décrivent pas un jeu (`move 0`, deux cartes de même
-nom, une valeur par défaut hors de son intervalle…). Une grammaire ne peut pas tout dire.
+Un programme à paramètres désigne donc toujours un jeu. Sans rien choisir,
+[`OpenChessUno`](examples/example_08_open/program.chuno) est le jeu où `fours` vaut 8 et `speed` vaut 2.
 
 ## Essayer
 
@@ -169,8 +133,13 @@ généré, ni projet Langium.
 
 ## Limites
 
-- Seuls les nombres peuvent rester ouverts. La façon de gagner et l'effet d'un échec sont toujours
-  fixés à l'écriture du programme.
+- Un paramètre ne peut remplacer qu'un nombre. On peut donc laisser à plus tard le choix d'une
+  quantité de cartes (`fours x Four`) ou d'un nombre de coups (`move speed`), mais pas celui de la
+  façon de gagner ni de l'effet d'un échec : ces deux lignes s'écrivent avec un mot (`checkmate` ou
+  `capture`, `ends` ou `continues`), et la grammaire n'accepte pas de paramètre à cet endroit.
+  Conséquence : pour proposer le même paquet avec le mat ou avec la prise du roi, il faut deux
+  programmes, comme `example_01_video` et `example_03_king_capture`, qui ne diffèrent que par
+  cette ligne.
 - Les règles des échecs (déplacement des pièces, roque, promotion…) ne s'écrivent pas dans un
   programme : elles sont les mêmes pour toutes les variantes. Un programme n'écrit que ce qui
   change : le paquet, l'effet des cartes, la façon de gagner, l'effet d'un échec.

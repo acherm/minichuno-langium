@@ -1,0 +1,21 @@
+OpenChessUno
+
+This description covers several games. Two numbers are left open and are chosen before the game starts:
+- fours: how many Four cards are in the deck, from 0 to 8 (8 if nothing is chosen).
+- speed: how many moves a Blitz card gives, from 1 to 3 (2 if nothing is chosen).
+
+Two players play chess on a standard board, with all the classical moves.
+The deck is shuffled: 8 One, 8 Two, 8 Three, `fours` Four, 6 Blitz, 8 Skip, 8 Reverse, 8 DrawTwo.
+On your turn you draw one card and apply it:
+- One: you play 1 move.
+- Two: you play 2 moves in a row.
+- Three: you play 3 moves in a row.
+- Four: you play 4 moves in a row.
+- Blitz: you play `speed` moves in a row.
+- Skip: you lose the turn.
+- Reverse: you swap colours with the opponent.
+- DrawTwo: you put back up to 2 captured pieces.
+
+You win by checkmate. Stalemate is a draw. A king is never captured.
+A move that gives check ends your series of moves at once.
+The game is a draw after 300 turns.

@@ -24,6 +24,7 @@ async function parse(file) {
     const uri = URI.parse(`memory:/f${n++}${services.LanguageMetaData.fileExtensions[0]}`);
     const doc = services.shared.workspace.LangiumDocumentFactory.fromString(fs.readFileSync(file, 'utf8'), uri);
     await services.shared.workspace.DocumentBuilder.build([doc], { validation: true });
+    services.shared.workspace.IndexManager.remove(uri);      // un fichier ne voit pas les noms d'un autre
     const errors = (doc.diagnostics ?? []).filter(d => d.severity === 1)
         .map(d => `${d.range.start.line + 1}:${d.range.start.character + 1} ${d.message.split('\n')[0]}`);
     return { doc, errors };

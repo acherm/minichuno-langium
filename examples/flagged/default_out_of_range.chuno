@@ -1,0 +1,11 @@
+// The grammar accepts this program. A validator should answer:
+// error: The default value of 'fours' is not between 0 and 8.
+game Bad
+param fours : 0..8 = 9
+deck {
+    8 x One
+    fours x Four
+}
+card One : move 1
+card Four : move 4
+win by checkmate

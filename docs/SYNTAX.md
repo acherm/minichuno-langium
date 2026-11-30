@@ -42,5 +42,36 @@ Les sauts de ligne ne comptent pas. Un commentaire commence par `//`.
 Avec `win by capture`, la ligne `check` est acceptée et sans effet.
 Les échecs eux-mêmes ne s'écrivent pas : ils sont dans le moteur.
 
+## Laisser un nombre ouvert
+
+Partout où le programme écrit un nombre (une quantité dans le paquet, le `n` de `move n`), il peut
+écrire à la place le nom d'un **paramètre**. Les paramètres se déclarent en tête, après `game` :
+
+```
+game OpenChessUno
+
+param fours : 0..8 = 8
+param speed : 1..3 = 2
+
+deck {
+    8 x One
+    fours x Four
+    6 x Blitz
+}
+
+card One   : move 1
+card Four  : move 4
+card Blitz : move speed
+
+win by checkmate
+```
+
+`param fours : 0..8 = 8` se lit : `fours` vaut entre 0 et 8, et 8 si personne ne choisit. Un nombre
+écrit est fixé une fois pour toutes ; un paramètre reste ouvert jusqu'au lancement d'une partie.
+Ce programme décrit 9 × 3 = 27 jeux. Sans rien choisir, c'est celui des valeurs par défaut.
+
+## Ce que la grammaire ne vérifie pas
+
 La grammaire accepte aussi des programmes qui ne décrivent pas un jeu : `move 0`, `0 x Carte`, deux
-cartes de même nom (voir `examples/flagged/`). Les refuser sera le travail d'un validateur.
+cartes de même nom, une valeur par défaut hors de son intervalle (voir `examples/flagged/`). Les
+refuser sera le travail d'un validateur.

@@ -6,29 +6,38 @@ grammar MiniChuno
 //   2. what each card does
 //   3. how the game is won
 //   4. what a check does to a series of moves
+// A number may be left open: a named parameter, with a range and a default value.
 
 entry Game:
     'game' name=ID
+    params+=Param*
     deck=Deck
     cards+=Card+
     'win' 'by' win=('checkmate' | 'capture')
     ('check' check=('ends' | 'continues') 'series')?;
 
+Param:
+    'param' name=ID ':' min=INT '..' max=INT '=' default=INT;
+
 Deck:
     'deck' '{' entries+=DeckEntry+ '}';
 
 DeckEntry:
-    count=INT 'x' card=[Card:ID];
+    count=Value 'x' card=[Card:ID];
 
 Card:
     'card' name=ID ':' effect=Effect;
 
 Effect: Move | Pass | Swap | Drop;
 
-Move: 'move' count=INT;        // play `count` chess moves in a row
+Move: 'move' count=Value;      // play `count` chess moves in a row
 Pass: {infer Pass} 'pass';     // lose the turn
 Swap: {infer Swap} 'swap';     // the two players swap colours
 Drop: {infer Drop} 'drop';     // put two captured pieces back on the board
+
+Value: Constant | ParamRef;    // a number: written here, or left open
+Constant: value=INT;
+ParamRef: param=[Param:ID];
 
 hidden terminal WS: /\s+/;
 terminal ID: /[_a-zA-Z][\w_]*/;

@@ -16,11 +16,10 @@ Un dossier par exemple, avec quatre fichiers :
 | jeu ou option de Ludii | le jeu et les options Ludii | [02 chess](example_02_chess/program.chuno) |
 | variante existante hors de Ludii | la source | [01 video](example_01_video/program.chuno), [03 king capture](example_03_king_capture/program.chuno), [04 tame](example_04_tame/program.chuno), [07 king capture chess](example_07_king_capture_chess/program.chuno) |
 | variante inventée | ce qui change, et pourquoi c'est intéressant à jouer | [05 blitz](example_05_blitz/program.chuno), [06 cavalry](example_06_cavalry/program.chuno) |
-| famille : un programme qui décrit plusieurs jeux (presets) | les jeux décrits | **aucun** |
+| famille : un programme qui décrit plusieurs jeux | les jeux décrits | [08 open](example_08_open/program.chuno) |
 
-La dernière catégorie manque, et ce n'est pas un oubli : un programme MiniChuno décrit un seul jeu.
-Le langage n'a ni paramètres ni presets, pour tenir en quatre points de variation. C'est la première
-chose à ajouter en itérant (voir `docs/OPEN-QUESTIONS.md`, question 1).
+Les sept premiers programmes décrivent chacun un seul jeu. Le dernier laisse deux nombres ouverts
+(des paramètres) et décrit 27 jeux, dont un par défaut.
 
 ## Les programmes qui ne passent pas
 

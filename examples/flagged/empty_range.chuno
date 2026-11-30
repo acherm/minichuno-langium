@@ -1,0 +1,11 @@
+// The grammar accepts this program. A validator should answer:
+// error: The range of 'fours' is empty.
+game Bad
+param fours : 5..2 = 3
+deck {
+    8 x One
+    fours x Four
+}
+card One : move 1
+card Four : move 4
+win by checkmate

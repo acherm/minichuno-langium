@@ -1,0 +1,29 @@
+// Category: family, one program that describes several games.
+// Games described: 27, one for each value of the two parameters.
+//   fours = 8, speed = 2 (the defaults): the deck of the video, plus six Blitz cards
+//   fours = 0: the "tame" game, where no first card wins by force
+//   speed = 1: Blitz is one more One; speed = 3: Blitz is one more Three
+
+game OpenChessUno
+
+param fours : 0..8 = 8      // how many Four cards are in the deck
+param speed : 1..3 = 2      // how many moves a Blitz card gives
+
+deck {
+    8 x One     8 x Two      8 x Three
+    fours x Four
+    6 x Blitz
+    8 x Skip    8 x Reverse  8 x DrawTwo
+}
+
+card One     : move 1
+card Two     : move 2
+card Three   : move 3
+card Four    : move 4
+card Blitz   : move speed
+card Skip    : pass
+card Reverse : swap
+card DrawTwo : drop
+
+win by checkmate
+check ends series

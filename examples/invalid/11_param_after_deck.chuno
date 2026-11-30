@@ -1,0 +1,8 @@
+// Rejected: the parameters come first, before the deck.
+game Bad
+deck {
+    fours x Four
+}
+param fours : 0..8 = 8
+card Four : move 4
+win by checkmate

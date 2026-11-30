@@ -1,0 +1,9 @@
+// Rejected: 'fours' is used as a number, and no parameter has this name.
+game Bad
+deck {
+    8 x One
+    fours x Four
+}
+card One : move 1
+card Four : move 4
+win by checkmate

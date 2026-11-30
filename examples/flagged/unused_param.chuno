@@ -1,0 +1,9 @@
+// The grammar accepts this program. A validator should answer:
+// warning: Parameter 'fours' is never used.
+game Bad
+param fours : 0..8 = 8
+deck {
+    8 x One
+}
+card One : move 1
+win by checkmate

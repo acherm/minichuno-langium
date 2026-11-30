@@ -1,0 +1,8 @@
+// Rejected: a parameter needs a default value, '= 8'.
+game Bad
+param fours : 0..8
+deck {
+    fours x Four
+}
+card Four : move 4
+win by checkmate

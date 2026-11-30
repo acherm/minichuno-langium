@@ -1,7 +1,8 @@
 # MiniChuno
 
 Une première grammaire [Langium](https://langium.org/) 4.4 pour les variantes de **Chess-Uno** : des
-échecs où chaque tour commence par une carte
+échecs où chaque tour commence par une carte inspirée par le Uno, avec des effets sur la manière de
+jouer un coup aux échecs
 ([la vidéo](https://x.com/davidllada/status/2124544887743828170)).
 
 ```

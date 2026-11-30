@@ -22,5 +22,3 @@
    un moteur de Chess-Uno écrit à part, qui n'est pas dans ce dépôt.
 8. **Ce que la grammaire accepte à tort** : `move 0`, `0 x Carte`, deux cartes de même nom
    (`examples/flagged/`). Une grammaire ne peut pas tout dire : il faudra un validateur.
-9. **Le tutoriel `docs/SYNTAX.md` a été testé avec un LLM** (résultat à la fin du tutoriel), pas
-   avec un autre groupe.

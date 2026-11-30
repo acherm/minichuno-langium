@@ -1,48 +1,37 @@
 # Couverture de la grammaire
 
-Fichier produit par `npm run coverage` : ne pas le modifier à la main.
+Chaque règle de `lang/minichuno.langium`, et chaque alternative ou option, avec les programmes
+d'`examples/` qui l'utilisent. Tableau tenu à la main : à relire quand la grammaire ou les
+exemples changent.
 
-Un **élément** est un mot-clé, un appel de règle ou une référence croisée de `lang/minichuno.langium`.
-Couvrir tous les éléments couvre toutes les alternatives (`|`) et le côté « présent » de toutes
-les options (`?`) et répétitions (`*`, `+`). Le côté « absent » d'une option n'est pas mesuré.
-
-**32 éléments couverts sur 32**, par 7 programmes.
-
-## Règle → programmes
-
-| Règle | Éléments couverts | Programmes (examples/example_…) |
+| Règle | Construction | Programmes (examples/example_…) |
 |---|---|---|
-| `Game` | 12/12 | tous |
-| `Deck` | 4/4 | tous |
-| `DeckEntry` | 3/3 | tous |
-| `Card` | 4/4 | tous |
-| `Effect` | 4/4 | tous |
-| `Move` | 2/2 | tous |
-| `Pass` | 1/1 | 01_video, 03_king_capture, 04_tame, 05_blitz |
-| `Swap` | 1/1 | 01_video, 03_king_capture, 04_tame, 06_cavalry |
-| `Drop` | 1/1 | 01_video, 03_king_capture, 04_tame, 06_cavalry |
+| `Game` | `game Nom`, un paquet, des cartes, `win by …` | tous |
+| `Game` | `win by checkmate` | 01, 02, 04, 05 |
+| `Game` | `win by capture` | 03, 06, 07 |
+| `Game` | `check ends series` | 01, 04 |
+| `Game` | `check continues series` | 05 |
+| `Game` | pas de ligne `check` | 02, 03, 06, 07 |
+| `Deck` | `deck { … }` | tous |
+| `DeckEntry` | `n x Carte` | tous |
+| `Card` | `card Nom : effet` | tous |
+| `Effect`, `Move` | `move n` | tous |
+| `Effect`, `Pass` | `pass` | 01, 03, 04, 05 |
+| `Effect`, `Swap` | `swap` | 01, 03, 04, 06 |
+| `Effect`, `Drop` | `drop` | 01, 03, 04, 06 |
 
-## Éléments utilisés par un seul programme
+Tout est couvert. `check continues series` ne l'est que par un programme (05) : s'il disparaît,
+la construction n'est plus testée.
 
-Si ce programme disparaît, la construction n'est plus testée.
+## Programmes rejetés (`examples/invalid/`)
 
-| Règle | Élément | Programme |
+| Programme | Ce qui manque ou ne va pas | Première erreur de Langium |
 |---|---|---|
-| `Game` | `'continues'` | 05_blitz |
-
-## Éléments non couverts
-
-Aucun.
-
-## Programmes rejetés (examples/invalid/)
-
-| Programme | Première erreur de Langium |
-|---|---|
-| `01_unknown_card.chuno` | 6:9 Could not resolve reference to Card named 'Joker'. |
-| `02_no_deck.chuno` | 3:1 Expecting token of type 'deck' but found `card`. |
-| `03_missing_x.chuno` | 4:7 Expecting token of type 'x' but found `One`. |
-| `04_card_without_effect.chuno` | 9:1 Expecting token of type ':' but found `win`. |
-| `05_keyword_as_name.chuno` | 5:9 Expecting token of type 'ID' but found `pass`. |
-| `06_no_win_line.chuno` | 7:1 Expecting token of type 'win' but found `check`. |
-| `07_cards_before_deck.chuno` | 3:1 Expecting token of type 'deck' but found `card`. |
-| `08_unknown_effect.chuno` | 6:12 Expecting: one of these possible Token sequences: |
+| `01_unknown_card` | le paquet cite une carte qui n'est pas déclarée | Could not resolve reference to Card named 'Joker'. |
+| `02_no_deck` | pas de paquet | Expecting token of type 'deck' but found `card`. |
+| `03_missing_x` | `8 One` au lieu de `8 x One` | Expecting token of type 'x' but found `One`. |
+| `04_card_without_effect` | une carte sans effet | Expecting token of type ':' but found `win`. |
+| `05_keyword_as_name` | une carte nommée `pass` | Expecting token of type 'ID' but found `pass`. |
+| `06_no_win_line` | pas de ligne `win by …` | Expecting token of type 'win' but found `check`. |
+| `07_cards_before_deck` | les cartes avant le paquet | Expecting token of type 'deck' but found `card`. |
+| `08_unknown_effect` | un effet qui n'existe pas | Expecting: one of these possible Token sequences… |

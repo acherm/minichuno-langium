@@ -44,16 +44,3 @@ Les échecs eux-mêmes ne s'écrivent pas : ils sont dans le moteur.
 
 La grammaire accepte aussi des programmes qui ne décrivent pas un jeu : `move 0`, `0 x Carte`, deux
 cartes de même nom (voir `examples/flagged/`). Les refuser sera le travail d'un validateur.
-
-## Test du tutoriel
-
-Le 25 novembre 2026, ce tutoriel seul (sans la grammaire ni les exemples) a été donné à un LLM,
-avec la description en anglais de deux variantes : « Marathon » (30 cartes, dont 10 de trois coups ;
-mat ; un échec n'arrête pas une série) et « Regicide » (20 cartes ; on gagne en prenant le roi).
-
-- **Résultat** : les deux programmes obtenus passent au premier essai.
-- **Ce que le tutoriel ne disait pas**, relevé par le LLM : la syntaxe des commentaires, la casse
-  des mots du langage, le rôle des sauts de ligne, `check` avec `win by capture`. Les trois lignes
-  correspondantes ont été ajoutées ci-dessus.
-- **Ce qui ne s'écrit pas**, relevé aussi : le nombre de pièces remises par `drop` (toujours deux).
-- Un seul essai, avec un seul LLM : le test n'a pas été fait avec un autre groupe.

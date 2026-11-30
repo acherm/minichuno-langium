@@ -5,8 +5,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "check": "node tools/check.mjs",
-        "coverage": "node tools/check.mjs --coverage"
+        "check": "node tools/check.mjs"
     },
     "dependencies": {
         "langium": "~4.4.0"

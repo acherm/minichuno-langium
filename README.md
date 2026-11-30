@@ -37,7 +37,7 @@ la démarche et l'organisation du dépôt.
 | Question de la feuille | Fichier | À regarder |
 |---|---|---|
 | **Q1**, la grammaire | [`lang/minichuno.langium`](lang/minichuno.langium) (9 règles) | `Game` : la règle d'entrée, et les quatre points de variation dans l'ordre ; `DeckEntry` : une référence croisée `[Card:ID]` ; `Effect` : une alternative ; `Pass` : une action `{infer Pass}` |
-| **Q2**, les exemples | [`examples/`](examples/) | 6 jeux, un dossier chacun (`program.chuno`, `llmnl.txt`, `ludii.md`, `properties.md`), classés par catégorie dans [`examples/README.md`](examples/README.md). La catégorie « famille » n'a pas d'exemple, et le README dit pourquoi |
+| **Q2**, les exemples | [`examples/`](examples/) | 7 jeux, un dossier chacun (`program.chuno`, `llmnl.txt`, `ludii.md`, `properties.md`), classés par catégorie dans [`examples/README.md`](examples/README.md). La catégorie « famille » n'a pas d'exemple, et le README dit pourquoi |
 | **Q3**, la couverture | [`docs/COVERAGE.md`](docs/COVERAGE.md) | règle → programmes ; les éléments qu'un seul programme utilise |
 | Q3, les programmes à rejeter | [`examples/invalid/`](examples/invalid/) | 8 programmes, chacun dit en commentaire pourquoi il est rejeté |
 | **Q4**, le tutoriel | [`docs/SYNTAX.md`](docs/SYNTAX.md) | le langage en une page, puis le résultat du test avec un LLM |

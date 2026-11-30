@@ -14,7 +14,7 @@ Un dossier par exemple, avec quatre fichiers :
 | Catégorie | À indiquer en tête du programme | Exemples |
 |---|---|---|
 | jeu ou option de Ludii | le jeu et les options Ludii | [02 chess](example_02_chess/program.chuno) |
-| variante existante hors de Ludii | la source | [01 video](example_01_video/program.chuno), [03 king capture](example_03_king_capture/program.chuno), [04 tame](example_04_tame/program.chuno) |
+| variante existante hors de Ludii | la source | [01 video](example_01_video/program.chuno), [03 king capture](example_03_king_capture/program.chuno), [04 tame](example_04_tame/program.chuno), [07 king capture chess](example_07_king_capture_chess/program.chuno) |
 | variante inventée | ce qui change, et pourquoi c'est intéressant à jouer | [05 blitz](example_05_blitz/program.chuno), [06 cavalry](example_06_cavalry/program.chuno) |
 | famille : un programme qui décrit plusieurs jeux (presets) | les jeux décrits | **aucun** |
 

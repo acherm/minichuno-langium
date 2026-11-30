@@ -1,0 +1,14 @@
+// Category: existing variant, not in Ludii.
+// Source: "capture the king", a common house rule of casual chess: there is no check and
+// no checkmate, a king may be left or put en prise, and the game ends when it is taken.
+// The same deck as example_02_chess: only the rules of chess themselves change.
+
+game KingCaptureChess
+
+deck {
+    1 x One
+}
+
+card One : move 1
+
+win by capture

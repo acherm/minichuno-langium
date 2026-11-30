@@ -6,7 +6,7 @@ Un **élément** est un mot-clé, un appel de règle ou une référence croisée
 Couvrir tous les éléments couvre toutes les alternatives (`|`) et le côté « présent » de toutes
 les options (`?`) et répétitions (`*`, `+`). Le côté « absent » d'une option n'est pas mesuré.
 
-**32 éléments couverts sur 32**, par 6 programmes.
+**32 éléments couverts sur 32**, par 7 programmes.
 
 ## Règle → programmes
 
